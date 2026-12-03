@@ -171,7 +171,13 @@ if (isset($_POST['update_court'])) {
                             </div>
                             <div class="mb-4">
                                 <label class="form-label">Current Court Picture</label>
-                                <img src="<?php echo ($court_pic != '') ? $court_pic : 'images/pickletime_icon.png'; ?>" class="img-fluid rounded mb-3" style="width:100%; max-height:250px; object-fit:cover;">
+                                <img src="<?php 
+                                        if ($court_pic != '') {
+                                            echo $court_pic;
+                                        } else {
+                                            echo 'images/pickletime_icon.png';
+                                        }
+                                        ?>" class="img-fluid rounded mb-3" style="width:100%; max-height:250px; object-fit:cover;">
                                 <label class="form-label">Replace Picture (Optional)</label>
                                 <input type="file" name="court_pic" class="form-control" accept=".jpg,.jpeg,.png,.webp">
                             </div>
