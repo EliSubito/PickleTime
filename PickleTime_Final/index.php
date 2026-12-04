@@ -35,14 +35,28 @@ if ($location != '' || $court_name != '') {
 
 if ($searched == true) {
 
-    $sql="SELECT c.court_id AS COURTID, c.court_name AS COURTTNAME, c.hourly_rate AS RATE, c.court_pic AS PIC, v.venue_name AS VENUENAME, v.location AS LOCATION FROM COURTS c INNER JOIN VENUES v ON c.venue_id = v.venue_id WHERE 1=1";
+    if ($location != '' && $court_name != '') {
 
-    if ($location != '') {
-        $sql .= " AND v.location = '$location'";
-    }
+        $sql="SELECT c.court_id AS COURTID, c.court_name AS COURTTNAME, c.hourly_rate AS RATE, c.court_pic AS PIC, v.venue_name AS VENUENAME, v.location AS LOCATION
+        FROM COURTS c
+        INNER JOIN VENUES v ON c.venue_id = v.venue_id
+        WHERE v.location = '$location'
+        AND (c.court_name LIKE '%$court_name%' OR v.venue_name LIKE '%$court_name%')";
 
-    if ($court_name != '') {
-        $sql .= " AND (c.court_name LIKE '%$court_name%' OR v.venue_name LIKE '%$court_name%')";
+    } else if ($location != '') {
+
+        $sql="SELECT c.court_id AS COURTID, c.court_name AS COURTTNAME, c.hourly_rate AS RATE, c.court_pic AS PIC, v.venue_name AS VENUENAME, v.location AS LOCATION
+        FROM COURTS c
+        INNER JOIN VENUES v ON c.venue_id = v.venue_id
+        WHERE v.location = '$location'";
+
+    } else {
+
+        $sql="SELECT c.court_id AS COURTID, c.court_name AS COURTTNAME, c.hourly_rate AS RATE, c.court_pic AS PIC, v.venue_name AS VENUENAME, v.location AS LOCATION
+        FROM COURTS c
+        INNER JOIN VENUES v ON c.venue_id = v.venue_id
+        WHERE c.court_name LIKE '%$court_name%' OR v.venue_name LIKE '%$court_name%'";
+
     }
 
     $results=sqlsrv_query($connect, $sql);
@@ -354,7 +368,7 @@ $result_featured = sqlsrv_query($connect, $sql_featured);
 
                                     <div class="search-container">
 
-                                        <form class="court-search" method="GET" action="index.php">
+                                        <form class="court-search" method="GET" action="index.php#courts">
 
                                             <div class="row g-3 align-items-end">
 
@@ -367,11 +381,6 @@ $result_featured = sqlsrv_query($connect, $sql_featured);
                                                     </label>
 
                                                     <select class="form-select" id="location" name="location">
-
-                                                        <option value="" <?php if($location=='') 
-                                                            echo 'selected'; ?>>
-                                                            All Cavite
-                                                        </option>
 
                                                         <option value="Imus" <?php if($location=='Imus') 
                                                             echo 'selected'; ?>>
