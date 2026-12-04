@@ -62,9 +62,17 @@ $result = sqlsrv_query($connect, $sql);
                 $sql_players = "SELECT p.first_name AS FNAME, opp.slots_booked AS SLOTS FROM OPEN_PLAY_PARTICIPANTS opp INNER JOIN PROFILES p ON opp.player_id = p.user_id WHERE opp.session_id = '$sid'";
                 $result_players = sqlsrv_query($connect, $sql_players);
                 $player_list = "";
+
                 if($result_players) {
-                    while($player = sqlsrv_fetch_array($result_players)) { $player_list .= "<li>" . htmlspecialchars($player['FNAME']) . " (" . $player['SLOTS'] . " slot/s)</li>"; }
-                    if($player_list == "") { $player_list = "<li>No one yet. Be the first!</li>"; }
+                    while($player = sqlsrv_fetch_array($result_players)) {
+
+                        $player_list = $player_list . "<li>" . htmlspecialchars($player['FNAME']) . " (" . $player['SLOTS'] . " slot/s)</li>";
+
+                    }
+
+                    if($player_list == "") {
+                        $player_list = "<li>No one yet. Be the first!</li>";
+                    }
                 }
             ?>
             <div class="col-md-6 col-lg-4">
