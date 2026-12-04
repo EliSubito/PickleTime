@@ -95,7 +95,7 @@ if (isset($_POST['review_booking'])) {
     $start=strtotime($calc_start);
     $end=strtotime($calc_end);
 
-    if ($calc_date < date('Y-m-d') || $start===false || $end===false) {
+    if ($calc_date < date('Y-m-d') || $start==false || $end==false) {
 
         $error_msg="Please select a valid booking date and time.";
 
@@ -185,7 +185,7 @@ if (isset($_POST['book_court'])) {
     $start=strtotime($start_time);
     $end=strtotime($end_time);
 
-    if ($book_date < date('Y-m-d') || $start===false || $end===false || $end <= $start) {
+    if ($book_date < date('Y-m-d') || $start==false || $end==false || $end <= $start) {
 
         $error_msg="Invalid booking date or time.";
 
