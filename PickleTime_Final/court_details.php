@@ -95,12 +95,14 @@ if (isset($_POST['review_booking'])) {
     $start=strtotime($calc_start);
     $end=strtotime($calc_end);
 
+    $booking_datetime = strtotime("$calc_date $calc_start");
+
     if ($calc_date < date('Y-m-d') || $start==false || $end==false) {
 
         $error_msg="Please select a valid booking date and time.";
 
     }
-    else if ($calc_date == date('Y-m-d') && strtotime($calc_date.' '.$calc_start) <= time()) {
+    if ($calc_date == date('Y-m-d') && $booking_datetime <= time()) {
 
         $error_msg="You cannot book a time that has already passed.";
 
@@ -190,9 +192,9 @@ if (isset($_POST['book_court'])) {
         $error_msg="Invalid booking date or time.";
 
     }
-    else if ($book_date == date('Y-m-d') && strtotime($book_date.' '.$start_time) <= time()) {
+    else if ($book_date == date('Y-m-d') && strtotime("$book_date $start_time") <= time()) {
 
-        $error_msg="You cannot book a time that has already passed.";
+    $error_msg="You cannot book a time that has already passed.";
 
     }
     else {
@@ -260,7 +262,8 @@ if (isset($_POST['book_court'])) {
             $total_price=$hours*$rate;
 
 
-            $receipt_number="RCPT-".rand(10000,99999);
+            $random_number = rand(10000,99999);
+            $receipt_number = "RCPT-$random_number";
 
             $sql_book="INSERT INTO COURT_BOOKINGS
             (player_id, court_id, book_date, start_time, end_time,

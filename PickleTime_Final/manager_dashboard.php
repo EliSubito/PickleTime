@@ -45,8 +45,10 @@ if (isset($_POST['add_venue'])) {
 
         if (in_array($filetype, $allowfile)) {
 
-            $filename="venue_".time().".".$filetype;
-            $venue_pic="uploads/".$filename;
+            $current_time = time();
+
+            $filename = "venue_{$current_time}.{$filetype}";
+            $venue_pic = "uploads/$filename";
 
             if (!move_uploaded_file($_FILES['venue_pic']['tmp_name'], $venue_pic)) {
                 die("Error uploading venue picture.");
@@ -94,8 +96,10 @@ if (isset($_POST['add_court'])) {
 
         if (in_array($filetype, $allowfile)) {
 
-            $filename="court_".time().".".$filetype;
-            $court_pic="uploads/".$filename;
+            $current_time = time();
+
+            $filename = "court_{$current_time}.{$filetype}";
+            $court_pic = "uploads/$filename";
 
             if (!move_uploaded_file($_FILES['court_pic']['tmp_name'], $court_pic)) {
                 die("Error uploading court picture.");

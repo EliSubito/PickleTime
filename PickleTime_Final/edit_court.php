@@ -73,8 +73,11 @@ if (isset($_POST['update_court'])) {
 
         if (in_array($filetype, $allowfile)) {
 
-            $filename="court_".time()."_".rand(100,999).".".$filetype;
-            $new_pic="uploads/".$filename;
+            $random_number = rand(100,999);
+            $current_time = time();
+
+            $filename = "court_$current_time" . "_$random_number.$filetype";
+            $new_pic = "uploads/$filename";
 
             if (!move_uploaded_file($_FILES['court_pic']['tmp_name'], $new_pic)) {
                 die("Error uploading court picture.");

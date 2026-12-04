@@ -382,6 +382,10 @@ $result_featured = sqlsrv_query($connect, $sql_featured);
 
                                                     <select class="form-select" id="location" name="location">
 
+                                                    <option value="" <?php if($location == '') echo 'selected'; ?>>
+                                                        All Cavite
+                                                    </option>
+
                                                         <option value="Imus" <?php if($location=='Imus') 
                                                             echo 'selected'; ?>>
                                                             Imus
